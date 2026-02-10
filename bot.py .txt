@@ -1,0 +1,55 @@
+import telebot
+
+TOKEN = "8091601188:AAEabImqWgN3n4twRHkIlmVa81Y9czX98lU"
+bot = telebot.TeleBot(TOKEN)
+
+@bot.message_handler(commands=['start'])
+def start(message):
+    bot.send_message(
+        message.chat.id,
+        "Привет я твой список покупок\n\n"
+        "Напиши:\n"
+        "добавить\n"
+        "удалить\n"
+        "показать список\n"
+        "очистить"
+    )
+
+@bot.message_handler(func=lambda message: True)
+def handle(message):
+    text = message.text.lower()
+    
+    def myf():
+        if text == "добавить":
+            bot.send_message(message.chat.id, "напиши что ты хочешь добавить ниже")
+            message.append(text)
+        
+
+    if text == "добавить хлеб":
+        bot.send_message(message.chat.id, message.append(["хлеб"]))
+        
+    elif text == "добавить молоко":
+        bot.send_message(message.chat.id, message.append(["молоко"]))
+        
+    elif text == "добавить яица":
+        bot.send_message(message.chat.id, message.append(["яица"]))
+
+    elif text == "удалить хлеб":
+        bot.send_message(message.chat.id, message.remove("хлеб"))
+        
+    elif text == "удалить молоко":
+        bot.send_message(message.chat.id, message.remove("молоко"))
+        
+    elif text == "удалить яица":
+        bot.send_message(message.chat.id, message.remove("яица"))
+
+    elif text.startswith("показать список"):
+        bot.send_message(message.chat.id, print(message))
+        
+    elif text.startswith("очистить"):
+        bot.send_message(message.chat.id, message.clear())
+        
+    else:
+        bot.send_message(message.chat.id, "Я тебя не понял")
+
+bot.polling(none_stop=True)
